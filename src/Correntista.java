@@ -9,7 +9,15 @@ public class Correntista extends Thread {
     }
     public void run(){
         Random r =new Random();
-        conto.preleva(r.nextInt(55));
-        conto.deposita(r.nextInt(40));
+        try {
+            conto.preleva(r.nextInt(55));
+        } catch (Exception e) {
+            System.err.println(e);
+        }
+        try {
+            conto.deposita(r.nextInt(40));
+        } catch (Exception e) {
+            System.err.println(e);
+        }
     }
 }

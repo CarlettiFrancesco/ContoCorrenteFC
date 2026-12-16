@@ -11,10 +11,16 @@ public class ContoCorrente {
     public double getSaldo(){
         return this.saldo;
     }
-    public void preleva(double saldo){
-        this.saldo-=saldo;
+    public void preleva(double somma) throws Exception{
+        if (somma>this.saldo){
+            throw new Exception("Saldo non sufficiente");
+        }
+        this.saldo-=somma;
     }
-    public void deposita(double saldo){
-        this.saldo+=saldo;
+    public void deposita(double somma) throws Exception{
+        if (somma<0){
+            throw new Exception("Non è possibile depositare");
+        }
+        this.saldo+=somma;
     }
 }
