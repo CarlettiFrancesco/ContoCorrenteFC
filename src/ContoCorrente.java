@@ -8,16 +8,16 @@ public class ContoCorrente {
     public int getId(){
         return this.id;
     }
-    public double getSaldo(){
+    public synchronized double getSaldo(){
         return this.saldo;
     }
-    public void preleva(double somma) throws Exception{
+    public synchronized void preleva(double somma) throws Exception{
         if (somma>this.saldo){
             throw new Exception("Saldo non sufficiente");
         }
         this.saldo-=somma;
     }
-    public void deposita(double somma) throws Exception{
+    public synchronized void deposita(double somma) throws Exception{
         if (somma<0){
             throw new Exception("Non è possibile depositare");
         }
