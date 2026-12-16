@@ -16,6 +16,14 @@ public class Main {
         for (Correntista correntista : correntisti) {
             correntista.start();
         }
-
+        for (Correntista correntista : correntisti){
+            try {
+                correntista.join();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        System.out.printf("Conto %d saldo finale %f euro%n",primoConto.getId(), primoConto.getSaldo());
+        System.out.printf("Conto %d saldo finale %f euro%n",secondoConto.getId(), secondoConto.getSaldo());
     }
 }

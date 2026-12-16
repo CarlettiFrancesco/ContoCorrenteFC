@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Correntista extends Thread {
     public String nome;
     public ContoCorrente conto;
@@ -5,5 +7,9 @@ public class Correntista extends Thread {
         this.nome = nome;
         this.conto = conto;
     }
-    public void run(){}
+    public void run(){
+        Random r =new Random();
+        conto.preleva(r.nextInt(55));
+        conto.deposita(r.nextInt(40));
+    }
 }
